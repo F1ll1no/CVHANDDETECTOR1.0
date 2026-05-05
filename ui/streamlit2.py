@@ -29,7 +29,7 @@ from nms_utils import hard_nms, soft_nms
 # Настройки пайплайна
 CAMERA_INDEX = 0
 
-DETECT_EVERY_N = 15            # detector запускаем раз в N кадров
+DETECT_EVERY_N = 1            # detector запускаем раз в N кадров
 BOX_EXPAND = 1.5                # расширение bbox
 DET_MIN_CONF = CONF_THRESHOLD   # порог detector
 CLS_MIN_CONF = 0.90             # порог classifier
@@ -46,7 +46,7 @@ SAVE_DIR = "saved_roi"
 os.makedirs(SAVE_DIR, exist_ok=True)
 
 # Пропиши свои имена классов классификатора
-CLASS_NAMES = ["0", "1", "2", "3", "4", "5", "unknown"]  
+CLASS_NAMES = ["ok", "1", "2", "3", "4", "5", "unknown"]  
 from datetime import datetime
 
 
@@ -266,13 +266,7 @@ def execute_command(gesture_idx):
     gesture_name = CLASS_NAMES[gesture_idx]
     st.session_state["last_command"] = f"COMMAND: {gesture_name}"
 
-    # Здесь позже вставишь реальные действия:
-    # pyautogui.press(...)
-    # keyboard.send(...)
-    # mouse event
-    # hotkey
-    # os call
-
+    # Здесь позже можно настроить действия для каждой команды
 
 
 # Streamlit UI

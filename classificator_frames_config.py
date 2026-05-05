@@ -10,4 +10,4 @@ TRACK_MAX_MISSES = 5            # сколько кадров можно тер�
 COMMAND_COOLDOWN = 0.7          # задержка после выполненной команды
 INPUT_SIZE = 224
 MODEL_DIR = Path("models") / "best_models"
-CLASSIFIER_PATH = MODEL_DIR / "classifier.keras"
+CLASSIFIER_PATH = MODEL_DIR / "95_classifier.keras"
