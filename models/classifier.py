@@ -4,8 +4,8 @@ from classificator_frames_config import INPUT_SIZE
 
 data_augmentation = keras.Sequential([
     layers.RandomFlip("horizontal"),
-    layers.RandomRotation(0.15),
-    layers.RandomZoom(0.2),
+    layers.RandomRotation(0.03), # ослабил аугментации
+    layers.RandomZoom(0.05),
 ])
 
 def conv_block(x, filters, kernel=3, stride=1):
@@ -25,10 +25,10 @@ def residual_conv_block(x, filters, kernel=3, stride=1, downsample=False):
     x = layers.BatchNormalization()(x)
     x = layers.ReLU()(x)
 
-    x = layers.Conv2D(filters, kernel, stride, padding="same")(x)
+    x = layers.Conv2D(filters, kernel, strides=1, padding="same")(x)
     x = layers.BatchNormalization()(x)
 
-    if shortrcut.shape[-1] != filters:
+    if downsample or shortrcut.shape[-1] != filters:
         shortcut = layers.Conv2D(filters, 1, stride, padding="same")(shortrcut)
         shortcut = layers.BatchNormalization()(shortcut)
 

@@ -8,6 +8,6 @@ GESTURE_WINDOW = 7              # размер окна истории
 GESTURE_MIN_COUNT = 5           # сколько раз жест должен встретиться в окне
 TRACK_MAX_MISSES = 5            # сколько кадров можно терпеть плохой ROI
 COMMAND_COOLDOWN = 0.7          # задержка после выполненной команды
-INPUT_SIZE = 416
+INPUT_SIZE = 224
 MODEL_DIR = Path("models") / "best_models"
 CLASSIFIER_PATH = MODEL_DIR / "classifier.keras"
